@@ -32,6 +32,11 @@ export interface PostResolutionInterceptorCallback<T = any> {
 }
 
 export default interface DependencyContainer extends Disposable {
+  /**
+   * Whether this container has been disposed and can no longer be used.
+   */
+  readonly isDisposed: boolean;
+
   register<T>(
     token: InjectionToken<T>,
     provider: ValueProvider<T>

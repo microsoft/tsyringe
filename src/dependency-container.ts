@@ -49,6 +49,10 @@ class InternalDependencyContainer implements DependencyContainer {
   private disposed = false;
   private disposables = new Set<Disposable>();
 
+  public get isDisposed(): boolean {
+    return this.disposed;
+  }
+
   public constructor(private parent?: InternalDependencyContainer) {}
 
   /**

@@ -947,8 +947,11 @@ describe("dispose", () => {
 
   it("renders the container useless", () => {
     const container = globalContainer.createChildContainer();
+    expect(container.isDisposed).toBeFalsy();
+
     container.dispose();
 
+    expect(container.isDisposed).toBeTruthy();
     expect(() => container.register("Bar", {useClass: Bar})).toThrow(
       /disposed/
     );
